@@ -98,11 +98,9 @@
   }
 
   footer { padding: 40px 0 70px; color: var(--muted); font-size: 14px; }
-  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.in { opacity: 1; transform: none; }
+  .avatar { width: 88px; height: 88px; border-radius: 50%; border: 1px solid var(--line); display: block; margin: 0 0 20px; }
   @media (prefers-reduced-motion: reduce) {
     .grid, .dot { animation: none; }
-    .reveal { opacity: 1; transform: none; transition: none; }
     .btn, .card { transition: none; }
   }
 </style>
@@ -112,6 +110,7 @@
 
 <div class="wrap">
   <header>
+    <img class="avatar" src="avatar.jpg" width="88" height="88" alt="NShik" />
     <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Dental CAD · STL repair &amp; fusion</span>
     <h1>NShik<br><span>Dental CAD developer</span></h1>
     <p class="lead">I build software for dental laboratories: STL analysis, repair and fusion, plus native C++ CAD tools. Geometry stays exact — anatomy is never smoothed.</p>
@@ -161,15 +160,7 @@
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { threshold: 0.15 });
-    items.forEach((el) => io.observe(el));
-  } else {
-    items.forEach((el) => el.classList.add('in'));
-  }
+
 </script>
 </body>
 </html>
